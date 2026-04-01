@@ -1,0 +1,19 @@
+<x-app-layout>
+    <x-slot name="header"><div class="flex items-center justify-between"><h2 class="text-xl font-semibold leading-tight text-gray-800">Payments</h2><a href="{{ route('payments.create') }}" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">Add Payment</a></div></x-slot>
+    <div class="py-12"><div class="mx-auto max-w-7xl sm:px-6 lg:px-8"><div class="overflow-hidden bg-white shadow-sm sm:rounded-lg"><div class="p-6 text-gray-900">
+        @if (session('status'))<div class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>@endif
+        <div class="overflow-x-auto"><table class="min-w-full divide-y divide-gray-200 text-sm"><thead class="bg-gray-50"><tr><th class="px-4 py-3 text-left">Student</th><th class="px-4 py-3 text-left">Amount</th><th class="px-4 py-3 text-left">Status</th><th class="px-4 py-3 text-left">Actions</th></tr></thead><tbody class="divide-y divide-gray-200">
+            @forelse ($payments as $payment)
+                <tr>
+                    <td class="px-4 py-3"><div class="font-medium">{{ $payment->student?->first_name }} {{ $payment->student?->last_name }}</div><div class="text-gray-500">{{ $payment->course?->name ?: 'No course' }}</div></td>
+                    <td class="px-4 py-3">{{ number_format((float) $payment->amount, 2) }}</td>
+                    <td class="px-4 py-3">{{ ucfirst($payment->status) }}</td>
+                    <td class="px-4 py-3"><div class="flex gap-3"><a href="{{ route('payments.show', $payment) }}" class="text-indigo-600 hover:text-indigo-800">View</a><a href="{{ route('payments.edit', $payment) }}" class="text-amber-600 hover:text-amber-800">Edit</a><form method="POST" action="{{ route('payments.destroy', $payment) }}">@csrf @method('DELETE')<button type="submit" class="text-rose-600 hover:text-rose-800" onclick="return confirm('Delete this payment?')">Delete</button></form></div></td>
+                </tr>
+            @empty
+                <tr><td colspan="4" class="px-4 py-6 text-center text-gray-500">No payments found.</td></tr>
+            @endforelse
+        </tbody></table></div>
+        <div class="mt-6">{{ $payments->links() }}</div>
+    </div></div></div></div>
+</x-app-layout>
