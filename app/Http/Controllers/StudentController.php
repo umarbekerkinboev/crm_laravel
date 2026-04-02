@@ -157,7 +157,6 @@ class StudentController extends Controller
                 'required',
                 'integer',
                 Rule::exists('users', 'id'),
-                Rule::unique('students', 'user_id')->ignore($studentId),
             ];
         }
 
@@ -206,13 +205,6 @@ class StudentController extends Controller
         }
 
         return User::query()
-            ->where(function ($query) use ($student) {
-                $query->whereDoesntHave('student');
-
-                if ($student?->user_id) {
-                    $query->orWhereKey($student->user_id);
-                }
-            })
             ->orderBy('name')
             ->get();
     }

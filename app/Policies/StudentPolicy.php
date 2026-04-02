@@ -28,7 +28,7 @@ class StudentPolicy
      */
     public function create(User $user): bool
     {
-        return $user->isAdmin() || ! $user->student()->exists();
+        return $user !== null;
     }
 
     /**

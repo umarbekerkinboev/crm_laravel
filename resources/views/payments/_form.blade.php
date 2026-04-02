@@ -1,7 +1,7 @@
 <div class="grid gap-6 md:grid-cols-2">
     <div>
         <x-input-label for="student_id" :value="__('Student')" />
-        <select id="student_id" name="student_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+        <select id="student_id" name="student_id" class="mt-1 block w-full rounded-md border-gray-300 bg-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:focus:border-indigo-400 dark:focus:ring-indigo-400">
             <option value="">Select a student</option>
             @foreach ($students as $student)
                 <option value="{{ $student->id }}" @selected((string) old('student_id', $payment->student_id) === (string) $student->id)>{{ $student->first_name }} {{ $student->last_name }}</option>
@@ -11,7 +11,7 @@
     </div>
     <div>
         <x-input-label for="course_id" :value="__('Course')" />
-        <select id="course_id" name="course_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+        <select id="course_id" name="course_id" class="mt-1 block w-full rounded-md border-gray-300 bg-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:focus:border-indigo-400 dark:focus:ring-indigo-400">
             <option value="">Optional course</option>
             @foreach ($courses as $course)
                 <option value="{{ $course->id }}" @selected((string) old('course_id', $payment->course_id) === (string) $course->id)>{{ $course->name }}</option>
@@ -26,7 +26,7 @@
     </div>
     <div>
         <x-input-label for="status" :value="__('Status')" />
-        <select id="status" name="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+        <select id="status" name="status" class="mt-1 block w-full rounded-md border-gray-300 bg-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:focus:border-indigo-400 dark:focus:ring-indigo-400">
             @foreach ($statuses as $status)
                 <option value="{{ $status }}" @selected(old('status', $payment->status) === $status)>{{ ucfirst($status) }}</option>
             @endforeach
@@ -51,5 +51,5 @@
 </div>
 <div class="mt-6 flex items-center gap-4">
     <x-primary-button>{{ $submitLabel }}</x-primary-button>
-    <a href="{{ route('payments.index') }}" class="text-sm text-gray-600 hover:text-gray-900">Cancel</a>
+    <a href="{{ route('payments.index') }}" class="text-sm text-gray-600 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-neutral-200">Cancel</a>
 </div>

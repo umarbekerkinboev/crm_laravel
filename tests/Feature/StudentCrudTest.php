@@ -78,6 +78,27 @@ class StudentCrudTest extends TestCase
         ]);
     }
 
+    public function test_regular_user_can_create_multiple_students_for_themselves(): void
+    {
+        $user = User::factory()->create([
+            'role' => 'user',
+        ]);
+
+        $this
+            ->actingAs($user)
+            ->post(route('students.store'), $this->studentPayload());
+
+        $this
+            ->actingAs($user)
+            ->post(route('students.store'), $this->studentPayload([
+                'student_number' => 'STU-2002',
+                'email' => 'anna.second@example.com',
+            ]));
+
+        $this->assertDatabaseCount('students', 2);
+        $this->assertSame(2, Student::query()->where('user_id', $user->id)->count());
+    }
+
     public function test_student_update_replaces_the_uploaded_document(): void
     {
         Storage::fake('public');
