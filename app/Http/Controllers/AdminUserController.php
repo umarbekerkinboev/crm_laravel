@@ -10,9 +10,7 @@ use Illuminate\Validation\Rule;
 
 class AdminUserController extends Controller
 {
-    /**
-     * Display the user management page.
-     */
+    
     public function index(): View
     {
         $users = User::query()
@@ -23,9 +21,7 @@ class AdminUserController extends Controller
         return view('admin.users.index', compact('users'));
     }
 
-    /**
-     * Update the specified user's role.
-     */
+    
     public function update(Request $request, User $user): RedirectResponse
     {
         $validated = $request->validate([

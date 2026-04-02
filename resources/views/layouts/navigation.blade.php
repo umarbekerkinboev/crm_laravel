@@ -3,18 +3,18 @@
     x-init="window.addEventListener('theme-changed', event => darkMode = event.detail === 'dark')"
     class="relative z-[100] border-b border-gray-100 bg-white/95 backdrop-blur transition-colors duration-200 dark:border-neutral-800 dark:bg-neutral-900/95"
 >
-    <!-- Primary Navigation Menu -->
+    
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex min-w-0 flex-1 items-center">
-                <!-- Logo -->
+                
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
                         <x-application-logo class="block h-9 w-auto fill-current text-gray-800 transition-colors dark:text-neutral-100" />
                     </a>
                 </div>
 
-                <!-- Navigation Links -->
+                
                 <div class="hidden min-w-0 flex-wrap items-center gap-x-6 gap-y-2 sm:-my-px sm:ms-6 lg:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
@@ -42,7 +42,7 @@
                 </div>
             </div>
 
-            <!-- Settings Dropdown -->
+            
             <div class="hidden items-center gap-3 sm:flex sm:ms-6">
                 <button
                     type="button"
@@ -69,7 +69,7 @@
                             {{ __('Profile') }}
                         </x-dropdown-link>
 
-                        <!-- Authentication -->
+                        
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
 
@@ -83,7 +83,7 @@
                 </x-dropdown>
             </div>
 
-            <!-- Hamburger -->
+            
             <div class="-me-2 flex items-center sm:hidden">
                 <button
                     type="button"
@@ -102,7 +102,7 @@
         </div>
     </div>
 
-    <!-- Responsive Navigation Menu -->
+    
     <div :class="{'block': open, 'hidden': ! open}" class="hidden border-t border-gray-100 bg-white dark:border-neutral-800 dark:bg-neutral-900 sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
@@ -130,7 +130,7 @@
             @endif
         </div>
 
-        <!-- Responsive Settings Options -->
+        
         <div class="border-t border-gray-200 pt-4 pb-1 dark:border-neutral-800">
             <div class="px-4">
                 <div class="text-base font-medium text-gray-800 dark:text-neutral-100">{{ Auth::user()->name }}</div>
@@ -142,7 +142,7 @@
                     {{ __('Profile') }}
                 </x-responsive-nav-link>
 
-                <!-- Authentication -->
+                
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
 

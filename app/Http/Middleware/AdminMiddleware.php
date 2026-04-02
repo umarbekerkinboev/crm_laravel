@@ -8,9 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdminMiddleware
 {
-    /**
-     * Handle an incoming request.
-     */
+    
     public function handle(Request $request, Closure $next): Response
     {
         abort_unless($request->user()?->isAdmin(), Response::HTTP_FORBIDDEN);

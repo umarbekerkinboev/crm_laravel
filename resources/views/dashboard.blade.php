@@ -7,17 +7,17 @@
 
     @php
         $quickLinks = [
-            ['label' => 'Add Student', 'description' => 'Create a new student record and assign groups.', 'route' => route('students.create')],
-            ['label' => 'Manage Groups', 'description' => 'Organize students into course groups.', 'route' => route('groups.index')],
-            ['label' => 'Record Payment', 'description' => 'Track tuition and payment status.', 'route' => route('payments.create')],
-            ['label' => 'Update Timetable', 'description' => 'Add upcoming sessions for groups.', 'route' => route('timetable_entries.create')],
+            ['label' => 'Add student', 'description' => 'Create a student and assign groups.', 'route' => route('students.create')],
+            ['label' => 'Open groups', 'description' => 'See groups and update them.', 'route' => route('groups.index')],
+            ['label' => 'Add payment', 'description' => 'Record a payment status.', 'route' => route('payments.create')],
+            ['label' => 'Add timetable', 'description' => 'Create a timetable entry.', 'route' => route('timetable_entries.create')],
         ];
 
         $steps = [
-            ['title' => '1. Create courses', 'text' => 'Start by creating the courses your center offers, including duration and pricing.'],
-            ['title' => '2. Build groups', 'text' => 'Create groups under each course so students can be assigned correctly.'],
-            ['title' => '3. Add students', 'text' => 'Register students, upload their documents, and link them to one or more groups.'],
-            ['title' => '4. Track activity', 'text' => 'Use payments and timetable sections to manage finance and upcoming lessons.'],
+            ['title' => '1. Create courses', 'text' => 'Start with courses and basic details like duration and price.'],
+            ['title' => '2. Add groups', 'text' => 'Make groups under courses so students can be assigned.'],
+            ['title' => '3. Add students', 'text' => 'Fill student data, upload documents, and choose groups.'],
+            ['title' => '4. Update payments and timetable', 'text' => 'Use these sections to keep the CRM up to date.'],
         ];
     @endphp
 
@@ -26,11 +26,11 @@
             <section class="app-surface overflow-hidden rounded-3xl border border-gray-200/70 shadow-xl shadow-black/5 dark:border-neutral-800 dark:bg-neutral-900/85 dark:shadow-black/30">
                 <div class="grid gap-6 p-6 lg:grid-cols-[1.6fr_1fr] lg:p-8">
                     <div>
-                        <p class="text-sm font-medium uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">CRM Workspace</p>
-                        <h3 class="mt-3 text-3xl font-semibold text-gray-900 dark:text-neutral-100">A better starting point for your daily work</h3>
+                        <p class="text-sm font-medium uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">CRM</p>
+                        <h3 class="mt-3 text-3xl font-semibold text-gray-900 dark:text-neutral-100">Quick overview of the system</h3>
                         <p class="mt-4 max-w-2xl text-sm leading-7 text-gray-600 dark:text-neutral-400">
-                            This dashboard gives you a quick walkthrough of the CRM so you always know what to do next:
-                            create courses, open groups, add students, then manage payments and timetable entries.
+                            This page gives a simple overview of the project and what you should do first:
+                            create courses, make groups, add students, then update payments and timetable entries.
                         </p>
 
                         <div class="mt-6 flex flex-wrap gap-3">
@@ -73,7 +73,7 @@
                 <div class="rounded-2xl border border-indigo-200/80 bg-indigo-50/90 p-5 shadow-lg shadow-black/5 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:shadow-black/20">
                     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300">Tip</p>
                     <p class="mt-3 text-base font-semibold text-indigo-900 dark:text-indigo-100">Best workflow</p>
-                    <p class="mt-2 text-sm leading-6 text-indigo-800 dark:text-indigo-200">Create the course first, then the group, then students, and finally payments and timetable entries.</p>
+                    <p class="mt-2 text-sm leading-6 text-indigo-800 dark:text-indigo-200">A simple order is: course, group, students, then payments and timetable.</p>
                 </div>
             </section>
 
@@ -82,9 +82,9 @@
                     <div class="flex items-center justify-between gap-3">
                         <div>
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-neutral-100">Quick Start Guide</h3>
-                            <p class="mt-1 text-sm text-gray-600 dark:text-neutral-400">A short tutorial for using the CRM smoothly.</p>
+                            <p class="mt-1 text-sm text-gray-600 dark:text-neutral-400">A short guide for using the CRM.</p>
                         </div>
-                        <span class="rounded-full border border-gray-200 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-gray-500 dark:border-neutral-700 dark:text-neutral-400">Tutorial</span>
+                        <span class="rounded-full border border-gray-200 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-gray-500 dark:border-neutral-700 dark:text-neutral-400">Guide</span>
                     </div>
 
                     <div class="mt-6 grid gap-4">

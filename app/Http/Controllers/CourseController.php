@@ -70,9 +70,7 @@ class CourseController extends Controller
             ->with('status', 'Course deleted successfully.');
     }
 
-    /**
-     * @return array<string, mixed>
-     */
+    
     private function validatedData(Request $request, ?Course $course = null): array
     {
         return $request->validate([

@@ -200,11 +200,7 @@ class StudentCrudTest extends TestCase
             ]);
     }
 
-    /**
-     * Build a valid student payload.
-     *
-     * @return array<string, mixed>
-     */
+    
     private function studentPayload(array $overrides = []): array
     {
         return array_merge([
@@ -225,11 +221,7 @@ class StudentCrudTest extends TestCase
         ], $overrides);
     }
 
-    /**
-     * Create groups for assignment tests.
-     *
-     * @return array<int, Group>
-     */
+    
     private function createGroups(int $count = 2): array
     {
         $course = Course::create([

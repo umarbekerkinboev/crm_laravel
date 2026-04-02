@@ -15,7 +15,7 @@ use App\Models\TimetableEntry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-$dashboardView = function (Request $request) {
+$dashboardPage = function (Request $request) {
     $user = $request->user();
 
     return view('dashboard', [
@@ -49,7 +49,7 @@ Route::get('/', function () {
         : redirect()->route('login');
 });
 
-Route::get('/dashboard', $dashboardView)->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', $dashboardPage)->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('courses', CourseController::class);
@@ -66,8 +66,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::middleware(['auth', 'verified', 'admin'])
     ->prefix('admin')
     ->name('admin.')
-    ->group(function () use ($dashboardView) {
-        Route::get('/dashboard', $dashboardView)->name('dashboard');
+    ->group(function () use ($dashboardPage) {
+        Route::get('/dashboard', $dashboardPage)->name('dashboard');
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
         Route::patch('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
     });

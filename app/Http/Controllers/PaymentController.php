@@ -78,9 +78,7 @@ class PaymentController extends Controller
             ->with('status', 'Payment deleted successfully.');
     }
 
-    /**
-     * @return array<string, mixed>
-     */
+    
     private function validatedData(Request $request): array
     {
         return $request->validate([
@@ -94,9 +92,7 @@ class PaymentController extends Controller
         ]);
     }
 
-    /**
-     * @return array<int, string>
-     */
+    
     private function statuses(): array
     {
         return ['pending', 'paid', 'overdue'];

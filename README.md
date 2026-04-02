@@ -1,59 +1,78 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AWP Server-side home assignment - Phase 2
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## [Video link](https://ikelte-my.sharepoint.com/:v:/g/personal/dudvna_inf_elte_hu/IQB_C70PdX7HQ5kGMOkQzc_MAT-aMESJ7EhDUAp8PN0saZ8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=K9pclX)
 
-## About Laravel
+## Statement
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Student's name: Umarbek Erkinboev
+Student's Neptun code: DUDVNA
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This solution was submitted and created by the student named above
+for the "Server-side home assignment" assessment of the Advanced web programming
+course.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+I hereby declare that this solution is my own work.
+I have not copied or used solutions from third parties.
+I did not forward my solution to other students, nor did I publish it anywhere.
+I understand that According to Section Section 377/A of ELTE Academic Regulations
+for Students, I will not be able complete the subject if I use an any disallowed
+aid or provide unauthorised assistance to another student.
 
-## Learning Laravel
+ELTE Academic Regulations for Students, Regulations on the Faculty of Informatics,
+Section 377/A: "A student who uses aids other than those specified by the instructor
+or provides unauthorised assistance to another student during an evaluation
+(exam, test, homework assignment) requiring the preparation of a computer programme
+or programme module is in violation of the academic rules, and shall not be
+permitted to complete the subject in the given semester and therefore shall not
+obtain the credit awarded for the subject."
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Budapest, 2026
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Project Requirements – Checklist
 
-## Laravel Sponsors
+### Database Requirements
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+-   [x] At least 5 database tables with meaningful relationships and clear responsibilities
+-   [x] At least one 1‑to‑N (one‑to‑many) relationship implemented and actively used
+-   [x] At least one N‑to‑N (many‑to‑many) relationship with a proper pivot table
+-   [x] Consistent use of primary keys, foreign keys, and unique constraints
+-   [x] At least one table with 10 or more fields (complex data modeling)
+-   [x] Schema must include various data types:
+    -   [x] integer
+    -   [x] boolean
+    -   [x] enum
+    -   [x] timestamp
+    -   [x] date
 
-### Premium Partners
+### Frontend Pages
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+-   [x] Responsive, visually appealing UI (usable on desktop and mobile)
+-   [x] Use of a component library (Bootstrap, Tailwind, Flowbite, etc.)
+-   [x] At least 10 distinct pages with unique functionality or content
 
-## Contributing
+### CRUD Functionality
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+-   [x] CRUD implemented for an entity on the “N” side of a one‑to‑many relationship
+-   [x] CRUD implemented for an entity on the “N” side of a many‑to‑many relationship
+-   [x] Forms must include multiple input types:
+    -   [x] Checkbox list
+    -   [x] Radio buttons
+    -   [x] Select dropdown
+    -   [x] File upload component
 
-## Code of Conduct
+### Authentication & Authorization
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+-   [x] Full authentication and authorization using Laravel’s built‑in tools
+-   [x] Logged‑in users cannot access protected data belonging to other users
+-   [x] Sensitive actions must be controlled by roles or permissions
 
-## Security Vulnerabilities
+### Admin Interfaces
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+-   [x] Administrator user‑management page(s)
+-   [x] Full CRUD management for at least one non‑user entity
 
-## License
+### Technology Requirements
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+-   [x] Laravel
+-   [x] Laravel Breeze for authentication scaffolding
+-   [x] SQLite as the database engine

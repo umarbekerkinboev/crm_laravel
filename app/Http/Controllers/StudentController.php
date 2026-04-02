@@ -13,9 +13,7 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
-    /**
-     * Display a listing of the students visible to the authenticated user.
-     */
+    
     public function index(Request $request): View
     {
         $this->authorize('viewAny', Student::class);
@@ -30,9 +28,7 @@ class StudentController extends Controller
         return view('students.index', compact('students'));
     }
 
-    /**
-     * Show the form for creating a new student.
-     */
+    
     public function create(Request $request): View
     {
         $this->authorize('create', Student::class);
@@ -50,9 +46,7 @@ class StudentController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created student in storage.
-     */
+    
     public function store(Request $request): RedirectResponse
     {
         $this->authorize('create', Student::class);
@@ -70,9 +64,7 @@ class StudentController extends Controller
             ->with('status', 'Student created successfully.');
     }
 
-    /**
-     * Display the specified student.
-     */
+    
     public function show(Student $student): View
     {
         $this->authorize('view', $student);
@@ -81,9 +73,7 @@ class StudentController extends Controller
         return view('students.show', compact('student'));
     }
 
-    /**
-     * Show the form for editing the specified student.
-     */
+    
     public function edit(Request $request, Student $student): View
     {
         $this->authorize('update', $student);
@@ -97,9 +87,7 @@ class StudentController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified student in storage.
-     */
+    
     public function update(Request $request, Student $student): RedirectResponse
     {
         $this->authorize('update', $student);
@@ -124,9 +112,7 @@ class StudentController extends Controller
             ->with('status', 'Student updated successfully.');
     }
 
-    /**
-     * Remove the specified student from storage.
-     */
+    
     public function destroy(Student $student): RedirectResponse
     {
         $this->authorize('delete', $student);
@@ -142,11 +128,7 @@ class StudentController extends Controller
             ->with('status', 'Student deleted successfully.');
     }
 
-    /**
-     * Validate a create or update request.
-     *
-     * @return array<string, mixed>
-     */
+    
     private function validatedData(Request $request, ?Student $student = null): array
     {
         $studentId = $student?->id;
@@ -181,9 +163,7 @@ class StudentController extends Controller
         ]);
     }
 
-    /**
-     * Resolve the owning user for the student record.
-     */
+    
     private function resolveUserId(Request $request, ?Student $student = null): int
     {
         if ($request->user()->isAdmin()) {
@@ -193,11 +173,7 @@ class StudentController extends Controller
         return (int) ($student?->user_id ?? $request->user()->id);
     }
 
-    /**
-     * Get users available for student ownership selection.
-     *
-     * @return \Illuminate\Support\Collection<int, User>
-     */
+    
     private function availableUsers(User $user, ?Student $student = null)
     {
         if (! $user->isAdmin()) {
@@ -209,11 +185,7 @@ class StudentController extends Controller
             ->get();
     }
 
-    /**
-     * Get groups available for assignment.
-     *
-     * @return \Illuminate\Support\Collection<int, Group>
-     */
+    
     private function availableGroups()
     {
         return Group::query()
@@ -222,12 +194,7 @@ class StudentController extends Controller
             ->get();
     }
 
-    /**
-     * Build the sync payload for student-group assignments.
-     *
-     * @param  array<int, int|string>  $groupIds
-     * @return array<int, array<string, string>>
-     */
+    
     private function groupSyncData(array $groupIds, string $joinedOn): array
     {
         $syncData = [];
@@ -241,21 +208,13 @@ class StudentController extends Controller
         return $syncData;
     }
 
-    /**
-     * Get the available city options.
-     *
-     * @return array<int, string>
-     */
+    
     private function cities(): array
     {
         return ['Budapest', 'Debrecen', 'Szeged', 'Pecs', 'Gyor'];
     }
 
-    /**
-     * Get the available contact preference options.
-     *
-     * @return array<string, string>
-     */
+    
     private function contactPreferences(): array
     {
         return [

@@ -74,9 +74,7 @@ class GroupController extends Controller
             ->with('status', 'Group deleted successfully.');
     }
 
-    /**
-     * @return array<string, mixed>
-     */
+    
     private function validatedData(Request $request, ?Group $group = null): array
     {
         return $request->validate([

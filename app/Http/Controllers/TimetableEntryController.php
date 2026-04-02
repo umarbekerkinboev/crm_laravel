@@ -80,9 +80,7 @@ class TimetableEntryController extends Controller
             ->with('status', 'Timetable entry deleted successfully.');
     }
 
-    /**
-     * @return array<string, mixed>
-     */
+    
     private function validatedData(Request $request): array
     {
         return $request->validate([
@@ -99,9 +97,7 @@ class TimetableEntryController extends Controller
         ];
     }
 
-    /**
-     * @return array<int, string>
-     */
+    
     private function daysOfWeek(): array
     {
         return ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
