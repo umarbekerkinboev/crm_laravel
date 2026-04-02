@@ -31,7 +31,7 @@
                     <x-nav-link :href="route('students.index')" :active="request()->routeIs('students.*')">
                         {{ __('Students') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('timetable-entries.index')" :active="request()->routeIs('timetable-entries.*')">
+                    <x-nav-link :href="route('timetable_entries.index')" :active="request()->routeIs('timetable_entries.*')">
                         {{ __('Timetable') }}
                     </x-nav-link>
                     @if (auth()->user()->isAdmin())
@@ -120,7 +120,7 @@
             <x-responsive-nav-link :href="route('students.index')" :active="request()->routeIs('students.*')">
                 {{ __('Students') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('timetable-entries.index')" :active="request()->routeIs('timetable-entries.*')">
+            <x-responsive-nav-link :href="route('timetable_entries.index')" :active="request()->routeIs('timetable_entries.*')">
                 {{ __('Timetable') }}
             </x-responsive-nav-link>
             @if (auth()->user()->isAdmin())

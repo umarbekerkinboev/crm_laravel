@@ -142,7 +142,7 @@ class ManagementCrudTest extends TestCase
             'is_active' => true,
         ]);
 
-        $createResponse = $this->actingAs($user)->post(route('timetable-entries.store'), [
+        $createResponse = $this->actingAs($user)->post(route('timetable_entries.store'), [
             'course_id' => $course->id,
             'group_id' => $group->id,
             'day_of_week' => 'saturday',
@@ -155,10 +155,10 @@ class ManagementCrudTest extends TestCase
 
         $entry = \App\Models\TimetableEntry::first();
 
-        $createResponse->assertRedirect(route('timetable-entries.show', $entry));
+        $createResponse->assertRedirect(route('timetable_entries.show', $entry));
         $this->assertDatabaseHas('timetable_entries', ['id' => $entry->id, 'day_of_week' => 'saturday']);
 
-        $updateResponse = $this->actingAs($user)->put(route('timetable-entries.update', $entry), [
+        $updateResponse = $this->actingAs($user)->put(route('timetable_entries.update', $entry), [
             'course_id' => $course->id,
             'group_id' => $group->id,
             'day_of_week' => 'sunday',
@@ -169,12 +169,12 @@ class ManagementCrudTest extends TestCase
             'is_online' => '0',
         ]);
 
-        $updateResponse->assertRedirect(route('timetable-entries.show', $entry));
+        $updateResponse->assertRedirect(route('timetable_entries.show', $entry));
         $this->assertDatabaseHas('timetable_entries', ['id' => $entry->id, 'day_of_week' => 'sunday', 'room' => 'B202']);
 
-        $deleteResponse = $this->actingAs($user)->delete(route('timetable-entries.destroy', $entry));
+        $deleteResponse = $this->actingAs($user)->delete(route('timetable_entries.destroy', $entry));
 
-        $deleteResponse->assertRedirect(route('timetable-entries.index'));
+        $deleteResponse->assertRedirect(route('timetable_entries.index'));
         $this->assertDatabaseMissing('timetable_entries', ['id' => $entry->id]);
     }
 

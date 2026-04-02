@@ -41,7 +41,7 @@ class TimetableEntryController extends Controller
         $timetableEntry = TimetableEntry::create($this->validatedData($request));
 
         return redirect()
-            ->route('timetable-entries.show', $timetableEntry)
+            ->route('timetable_entries.show', $timetableEntry)
             ->with('status', 'Timetable entry created successfully.');
     }
 
@@ -67,7 +67,7 @@ class TimetableEntryController extends Controller
         $timetableEntry->update($this->validatedData($request));
 
         return redirect()
-            ->route('timetable-entries.show', $timetableEntry)
+            ->route('timetable_entries.show', $timetableEntry)
             ->with('status', 'Timetable entry updated successfully.');
     }
 
@@ -76,7 +76,7 @@ class TimetableEntryController extends Controller
         $timetableEntry->delete();
 
         return redirect()
-            ->route('timetable-entries.index')
+            ->route('timetable_entries.index')
             ->with('status', 'Timetable entry deleted successfully.');
     }
 

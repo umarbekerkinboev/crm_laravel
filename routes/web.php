@@ -56,7 +56,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('groups', GroupController::class);
     Route::resource('payments', PaymentController::class);
     Route::resource('students', StudentController::class);
-    Route::resource('timetable-entries', TimetableEntryController::class);
+    Route::resource('timetable_entries', TimetableEntryController::class);
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

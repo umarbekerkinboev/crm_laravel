@@ -57,5 +57,5 @@
 </div>
 <div class="mt-6 flex items-center gap-4">
     <x-primary-button>{{ $submitLabel }}</x-primary-button>
-    <a href="{{ route('timetable-entries.index') }}" class="text-sm text-gray-600 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-neutral-200">Cancel</a>
+    <a href="{{ route('timetable_entries.index') }}" class="text-sm text-gray-600 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-neutral-200">Cancel</a>
 </div>

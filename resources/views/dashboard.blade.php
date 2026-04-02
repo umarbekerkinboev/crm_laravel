@@ -10,7 +10,7 @@
             ['label' => 'Add Student', 'description' => 'Create a new student record and assign groups.', 'route' => route('students.create')],
             ['label' => 'Manage Groups', 'description' => 'Organize students into course groups.', 'route' => route('groups.index')],
             ['label' => 'Record Payment', 'description' => 'Track tuition and payment status.', 'route' => route('payments.create')],
-            ['label' => 'Update Timetable', 'description' => 'Add upcoming sessions for groups.', 'route' => route('timetable-entries.create')],
+            ['label' => 'Update Timetable', 'description' => 'Add upcoming sessions for groups.', 'route' => route('timetable_entries.create')],
         ];
 
         $steps = [
@@ -132,7 +132,7 @@
                         <h3 class="text-xl font-semibold text-gray-900 dark:text-neutral-100">Upcoming Timetable</h3>
                         <p class="mt-1 text-sm text-gray-600 dark:text-neutral-400">The next sessions currently in the system.</p>
                     </div>
-                    <a href="{{ route('timetable-entries.index') }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300">Open timetable</a>
+                    <a href="{{ route('timetable_entries.index') }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300">Open timetable</a>
                 </div>
 
                 <div class="mt-5 grid gap-3 md:grid-cols-3">
